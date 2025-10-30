@@ -77,10 +77,3 @@ README.md
 
 ---
 
-If you want me to:
-- add a simple React web UI for uploading + minting,
-- add royalty support (EIP-2981),
-- switch to ERC-1155,
-- or generate a ready GitHub repo with secrets instructions,
-
-tell me and I will add it.
