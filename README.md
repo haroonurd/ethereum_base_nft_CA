@@ -1,6 +1,6 @@
 # Ethereum + Base ERC-721 NFT (Hardhat)
 
-Ready-to-use Hardhat project to deploy an ERC-721 NFT contract to **Ethereum** and **Base** networks.
+Ready-to-use Hardhat project to deploy an ERC-721 NFT contract to **Ethereum** and **Base** networks. 
 Includes:
 - Solidity contract (`contracts/MyNFT.sol`) — owner minting + optional public mint
 - Scripts to deploy, mint, and upload assets/metadata to IPFS via `nft.storage`
