@@ -1,0 +1,26 @@
+{
+  "name": "ethereum-base-nft",
+  "version": "1.0.0",
+  "description": "Hardhat ERC-721 NFT project deployable to Ethereum and Base. Includes IPFS upload, deploy and mint scripts.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:ethereum": "hardhat run scripts/deploy.js --network ethereum",
+    "deploy:base": "hardhat run scripts/deploy.js --network base",
+    "mint:ethereum": "hardhat run scripts/mint.js --network ethereum",
+    "mint:base": "hardhat run scripts/mint.js --network base",
+    "upload": "node scripts/upload-to-ipfs.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "hardhat": "^2.14.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.2",
+    "@nomiclabs/hardhat-etherscan": "^3.1.0"
+  },
+  "dependencies": {
+    "ethers": "^6.0.0",
+    "dotenv": "^16.0.0",
+    "@openzeppelin/contracts": "^4.9.0",
+    "nft.storage": "^6.0.0"
+  }
+}
