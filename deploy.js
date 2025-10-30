@@ -6,7 +6,7 @@ async function main() {
   const nft = await MyNFT.deploy("MyNFTProject", "MNFT");
   await nft.deployed();
 
-  console.log("MyNFT deployed to:", nft.address);
+  console.log("MyNFT deployed to>:", nft.address);
 }
 
 main().catch((err) => {
