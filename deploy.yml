@@ -1,0 +1,32 @@
+name: Deploy NFT Contract
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm ci
+      - name: Compile
+        run: npx hardhat compile
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          ETHEREUM_RPC: ${{ secrets.ETHEREUM_RPC }}
+          BASE_RPC: ${{ secrets.BASE_RPC }}
+      - name: Deploy to Ethereum
+        if: ${{ github.event.inputs.network == 'ethereum' || github.event.inputs.network == '' }}
+        run: npx hardhat run scripts/deploy.js --network ethereum
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          ETHEREUM_RPC: ${{ secrets.ETHEREUM_RPC }}
+      - name: Deploy to Base
+        if: ${{ github.event.inputs.network == 'base' || github.event.inputs.network == '' }}
+        run: npx hardhat run scripts/deploy.js --network base
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          BASE_RPC: ${{ secrets.BASE_RPC }}
