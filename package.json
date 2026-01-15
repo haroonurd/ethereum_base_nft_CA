@@ -8,7 +8,7 @@
     "deploy:base": "hardhat run scripts/deploy.js --network base",
     "mint:ethereum": "hardhat run scripts/mint.js --network ethereum",
     "mint:base": "hardhat run scripts/mint.js --network base",
-    "upload": "node scripts/upload-to-ipfs.js"
+    "upload": "node scripts/upload-to-ipfs.js" 
   },
   "author": "",
   "license": "MIT",
